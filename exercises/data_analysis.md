@@ -58,15 +58,6 @@ Add code to your script to import the data. Make sure to assign the data a name.
 Write code to get the dimensions of the data frame and the names of the variables (columns).
 
 
-## ALTERNATIVE Exercise: Import the data (without making a project)
-
-Create a new R script file and save the file.
-
-Add code to your script to import the gov_env_2015.csv file. Make sure to assign the data a name.
-
-Write code to get the dimensions of the data frame and the names of the variables (columns).
-
-
 ## Exercise: Compute Summary Statistics
 
 Compute the average (mean) and median values of globalization, rain_avg, temp_avg, and co2_per_capita.

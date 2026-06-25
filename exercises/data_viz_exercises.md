@@ -39,8 +39,6 @@ Challenge exercises typically require multiple steps or putting together concept
 
 # Exercises
 
-INSTRUCTOR NOTE: Make sure there's an exercise in the overall exercise file to import the data.
-
 ## Exercise: Examine Variable Distributions with Histograms
 
 Make a histogram of rain_avg.  Change the number of bins/breaks.  Add a title and set the axis labels appropriately.

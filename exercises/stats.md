@@ -39,8 +39,6 @@ Challenge exercises typically require multiple steps or putting together concept
 
 # Exercises
 
-INSTRUCTOR NOTE: Make sure there's an exercise in the overall exercise file to import the data.
-
 ## Exercise: Correlation
 
 Are larger countries more globalized?  Compute the correlation between globalization and population.
