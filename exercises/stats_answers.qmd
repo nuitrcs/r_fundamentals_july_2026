@@ -1,0 +1,116 @@
+---
+title: "Basic Statistics Exercise Answers"
+format:
+  html:
+    embed-resources: true
+editor_options: 
+  chunk_output_type: console
+---
+
+There are many ways to achieve the same thing in R.  This answer key provides one or more solutions aligned with the workshop materials, but there are other ways to successfully complete the exercises.  
+
+
+```{r}
+library(tidyverse)
+govenv <- read_csv("data/gov_env_2015.csv")
+```
+
+
+
+## Exercise: Correlation
+
+Are larger countries more globalized?  Compute the correlation between globalization and population.
+
+Are richer countries more globalized?  Compute the correlation between globalization and gdp_per_capita.
+
+```{r}
+cor(govenv$globalization, govenv$population)
+
+cor(govenv$globalization, govenv$gdp_per_capita, use="pairwise")
+```
+
+
+
+## Exercise: t-test
+
+Does the average co2_per_capita value differ between democracies and not democracies?  Use a t-test to compare the groups.
+
+Are democracies richer (gdp_per_capita) than non-democracies?  Use a t-test to compare the groups.
+
+```{r}
+t.test(govenv$co2_per_capita ~ govenv$democracy) ## not statistically different
+
+t.test(govenv$gdp_per_capita ~ govenv$democracy) ## not statistically different
+```
+
+
+## Exercise: Chi-squared test
+
+Is there a relationship between electoral_comp and presidential systems?  First, make a frequency table, and then compute a chi-squared test.  Note: you will get a warning message because some of the combinations of these two values are only valid for a few countries.
+
+```{r}
+table(govenv$electoral_comp, govenv$presidential)
+
+chisq.test(table(govenv$electoral_comp, govenv$presidential))
+```
+
+
+## Exercise: Quantiles
+
+Compute the 10th, 50th, and 90th percentiles of forest_land_pct.  
+
+```{r}
+quantile(govenv$forest_land_pct, 
+         probs = c(.1, .5, .9),
+         na.rm = TRUE)
+```
+
+
+
+## Exercise: Random Variables
+
+Generate 10 random values from a normal distribution.
+
+Challenge: Generate 10 random values from a normal distribution with a standard deviation of 3.
+
+```{r}
+rnorm(10)
+
+rnorm(10, sd=3)
+```
+
+
+
+## Exercise: Linear Regression
+
+Run a regression predicting co2_growth_rate as a function of co2_per_capita, forest_land_pct, ag_land_pct, temp_avg, and rain_avg.  
+
+Run a regression predicting globalization as a function of population, democracy, and gdp_per_capita.  Controlling for the other variables, are democracies more globalized or less than other countries?
+
+```{r}
+lm(co2_growth_rate ~ co2_per_capita + forest_land_pct + ag_land_pct + temp_avg + rain_avg,
+   data=govenv) %>%
+  summary()
+
+lm(globalization ~ population + democracy + gdp_per_capita, 
+   data=govenv) %>%
+  summary()
+# democracies are more globalized (coefficient estimate is positive)
+```
+
+
+
+## Exercise: Logistic Regression
+
+Make a new variable that indicates whether the country passed any climate laws or policies (climate_laws_policies).  Run a logistic regression predicting this new variable as a function of co2_per_capita, temp_avg, rain_avg, and globalization.  Which, if any, of the predictor variables are a statistically significant predictor of climate laws/policies being passed?
+
+```{r}
+govenv$laws_passed <- govenv$climate_laws_policies > 0
+
+glm(laws_passed ~ co2_per_capita + temp_avg + rain_avg + globalization,
+    data = govenv, family="binomial") %>%
+  summary()
+# higher globalization is associated with increased likelihood of climate laws/policies passed
+```
+
+

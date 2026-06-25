@@ -1,0 +1,149 @@
+---
+title: "Basic Visualization Exercise Answers"
+format:
+  html:
+    embed-resources: true
+editor_options: 
+  chunk_output_type: console
+---
+
+There are many ways to achieve the same thing in R.  This answer key provides one or more solutions aligned with the workshop materials, but there are other ways to successfully complete the exercises.  
+
+
+```{r}
+library(tidyverse)
+govenv <- read_csv("data/gov_env_2015.csv")
+```
+
+
+
+## Exercise: Examine Variable Distributions with Histograms
+
+Make a histogram of rain_avg.  Change the number of bins/breaks.  Add a title and set the axis labels appropriately.
+
+Make a histogram of temp_avg just for Sub-Saharan Africa.
+
+
+```{r}
+ggplot(govenv, aes(rain_avg)) +
+  geom_histogram(bins = 15) +
+  labs(title = "Average Rainfall",
+       y = "Number of Countries",
+       x = "Annual Rain (mm)")
+
+ggplot(govenv[govenv$region == "Sub-Saharan Africa",], aes(temp_avg)) +
+  geom_histogram()
+
+```
+
+```{r, eval=FALSE}
+# Alternatives
+hist(govenv$rain_avg, 
+     breaks=15, 
+     main="Average Rainfall", 
+     xlab="Annual Rain (mm)",
+     ylab="Number of Countries")
+
+govenv %>%
+  filter(region == "Sub-Saharan Africa") %>%
+  ggplot(aes(temp_avg)) + 
+  geom_histogram()
+
+hist(govenv$temp_avg[govenv$region == "Sub-Saharan Africa"])
+```
+
+
+
+## Exercise: Examine Variable Distributions with Bar Plots
+
+Make a bar plot of climate_laws_policies.
+
+Make a bar plot of monarchy status just for democracies.
+
+Challenge: Change the labels for the bar plot of monarchy to be "Monarchy" and "Not Monarchy" instead of 0 and 1.
+
+
+```{r}
+ggplot(govenv, aes(climate_laws_policies)) +
+  geom_bar()
+
+govenv %>%
+  filter(democracy == 1) %>%
+  ggplot(aes(monarchy)) +
+  geom_bar()
+
+govenv %>%
+  filter(democracy == 1) %>%
+  mutate(monarchy = ifelse(monarchy == 1, "Monarchy", "Not Monarchy")) %>%
+  ggplot(aes(monarchy)) +
+  geom_bar()
+```
+
+
+```{r, eval=FALSE}
+# Alternatives
+barplot(table(govenv$climate_laws_policies))
+
+barplot(table(govenv$monarchy[govenv$democracy == 1]))
+
+barplot(table(ifelse(govenv$monarchy[govenv$democracy == 1] == 1, "Monarchy", "Not Monarchy")))
+```
+
+
+
+## Exercise: Limit Axis Range
+
+Make a scatterplot of forest_land_pct and rain_avg.  Limit the plot to only show rain_avg values between 0 and 300.
+
+```{r}
+ggplot(govenv, aes(x=forest_land_pct, y=rain_avg)) + 
+  geom_point() +
+  scale_y_continuous(limits = c(0, 300))
+```
+
+```{r, eval=FALSE}
+# Alternatives
+plot(govenv$forest_land_pct, govenv$rain_avg,
+     ylim = c(0, 300))
+
+ggplot(govenv, aes(x=forest_land_pct, y=rain_avg)) + 
+  geom_point() +
+  coord_cartesian(ylim = c(0, 300))
+```
+
+
+
+
+## Exercise: Visualize Groups with Color
+
+Make a scatterplot of forest_land_pct and rain_avg.  Color the points by region.
+
+```{r}
+ggplot(govenv, aes(x=forest_land_pct, y=rain_avg, color=region)) + 
+  geom_point()
+```
+
+
+
+## Exercise: Visualize Groups with Facets
+
+Make a histogram of globalization.  Create facets of the plot by democracy.
+
+Challenge: Change the facet labels to be "Democracy" and "Not Democracy" instead of 0 and 1.
+
+
+```{r}
+ggplot(govenv, aes(globalization)) +
+  geom_histogram() + 
+  facet_grid(rows = vars(democracy))
+
+govenv %>%
+  mutate(democracy = ifelse(democracy == 1, "Democracy", "Not Democracy")) %>%
+  ggplot(aes(globalization)) +
+  geom_histogram() + 
+  facet_grid(rows = vars(democracy))
+```
+
+
+
+
