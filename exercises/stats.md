@@ -61,14 +61,6 @@ Is there a relationship between electoral_comp and presidential systems?  First,
 
 Compute the 10th, 50th, and 90th percentiles of forest_land_pct.  
 
-
-## Exercise: Random Variables
-
-Generate 10 random values from a normal distribution.
-
-Challenge: Generate 10 random values from a normal distribution with a standard deviation of 3.
-
-
 ## Exercise: Linear Regression
 
 Run a regression predicting co2_growth_rate as a function of co2_per_capita, forest_land_pct, ag_land_pct, temp_avg, and rain_avg.  
@@ -79,7 +71,6 @@ Run a regression predicting globalization as a function of population, democracy
 ## Exercise: Logistic Regression
 
 Make a new variable that indicates whether the country passed any climate laws or policies (climate_laws_policies).  Run a logistic regression predicting this new variable as a function of co2_per_capita, temp_avg, rain_avg, and globalization.  Which, if any, of the predictor variables are a statistically significant predictor of climate laws/policies being passed?
-
 
 
 

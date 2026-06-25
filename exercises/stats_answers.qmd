@@ -65,22 +65,6 @@ quantile(govenv$forest_land_pct,
          na.rm = TRUE)
 ```
 
-
-
-## Exercise: Random Variables
-
-Generate 10 random values from a normal distribution.
-
-Challenge: Generate 10 random values from a normal distribution with a standard deviation of 3.
-
-```{r}
-rnorm(10)
-
-rnorm(10, sd=3)
-```
-
-
-
 ## Exercise: Linear Regression
 
 Run a regression predicting co2_growth_rate as a function of co2_per_capita, forest_land_pct, ag_land_pct, temp_avg, and rain_avg.  
@@ -112,5 +96,4 @@ glm(laws_passed ~ co2_per_capita + temp_avg + rain_avg + globalization,
   summary()
 # higher globalization is associated with increased likelihood of climate laws/policies passed
 ```
-
 
